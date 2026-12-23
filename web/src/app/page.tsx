@@ -35,20 +35,20 @@ export default function Home() {
         <section id="destinations" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 pb-24 sm:px-8 lg:px-12" aria-labelledby="destinations-title">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-9">
             <div>
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.23em] text-[#738778]">START EXPLORING</p>
-              <h2 id="destinations-title" className="font-serif text-[34px] leading-tight tracking-[-0.055em] text-[#1d2921] sm:text-[42px]">Featured destinations</h2>
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.23em] text-[#738778] dark:text-[#a4bba8]">START EXPLORING</p>
+              <h2 id="destinations-title" className="font-serif text-[34px] leading-tight tracking-[-0.055em] text-[#1d2921] dark:text-[#eff5ee] sm:text-[42px]">Featured destinations</h2>
             </div>
-            <p className="max-w-[275px] text-[13px] leading-relaxed text-[#77847a]">Your next favorite place might be somewhere unexpected.</p>
+            <p className="max-w-[275px] text-[13px] leading-relaxed text-[#77847a] dark:text-[#a4b3a7]">Your next favorite place might be somewhere unexpected.</p>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
             {destinations.map((destination) => (
               <DestinationCard key={destination.city} {...destination} />
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-[#8c998e]">More destinations and personalized adventures are on the way.</p>
+          <p className="mt-6 text-center text-xs text-[#8c998e] dark:text-[#93a99a]">More destinations and personalized adventures are on the way.</p>
         </section>
       </main>
-      <footer className="border-t border-[#1d2921]/10 px-5 py-7 text-center text-xs text-[#78857a]">© 2026 SideQuest · Go somewhere new.</footer>
+      <footer className="border-t border-[#1d2921]/10 px-5 py-7 text-center text-xs text-[#78857a] dark:border-white/10 dark:text-[#a4b6a7]">© 2026 SideQuest · Go somewhere new.</footer>
     </>
   );
 }
