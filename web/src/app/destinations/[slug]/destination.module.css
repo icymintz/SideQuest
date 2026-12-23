@@ -1,0 +1,10 @@
+/* Keep each city's accent scoped to its destination page.
+   The global cream / charcoal palette remains unchanged. */
+.destinationTheme {
+  --destination-accent: var(--destination-accent-light);
+}
+
+/* next-themes places the dark class on <html>. */
+:global(html.dark) .destinationTheme {
+  --destination-accent: var(--destination-accent-dark);
+}
