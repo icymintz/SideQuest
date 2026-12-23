@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import styles from "./destination.module.css";
+import ExperienceExplorer from "@/components/ExperienceExplorer";
+import { experiencesByCity } from "@/data/experiences";
 
 // Keep this setting: it fixes the Instant Navigation warning
 // encountered in this Next.js 16 project with async route params.
@@ -129,37 +131,13 @@ export default async function DestinationPage({
             </p>
           </div>
 
-          {/* Category previews. Real experiences will be added later. */}
-          <div className="mt-20">
-            <div className="mb-9">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--destination-accent)]">
-                FIND YOUR SIDE QUEST
-              </p>
-              <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">
-                What are you in the mood for?
-              </h2>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {destination.categories.map((category, index) => (
-                <article
-                  key={category}
-                  className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                >
-                  <span className="text-xs font-semibold text-[var(--destination-accent)]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-10 font-serif text-2xl">{category}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-                    Explore experiences and local favorites in {destination.city}.
-                  </p>
-                  <div className="mt-8 border-t border-[var(--border)] pt-4 text-sm font-medium text-[var(--destination-accent)]">
-                    Coming soon <span aria-hidden="true">↗</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
+          {/* Real-world places shown with sample descriptions and city photography.
+              Prices, opening hours and availability are intentionally omitted. */}
+          <ExperienceExplorer
+            city={destination.city}
+            experiences={experiencesByCity[slug as DestinationSlug]}
+            fallbackImage={destination.image}
+          />
         </section>
       </main>
     </div>
