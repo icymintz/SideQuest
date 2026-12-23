@@ -3,7 +3,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Navbar() {
   return (
-    <header className="relative z-20 border-b border-[#1d2921]/[0.07] bg-[#f8f7f2] dark:border-white/10 dark:bg-[#141e18]">
+    <header className="relative z-20 border-b border-[var(--border)] bg-[var(--background)]">
       <nav className="mx-auto flex h-20 max-w-[1240px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
         <Link href="/" className="flex items-center gap-2.5 text-[#1d2921] dark:text-[#f0f5f0]" aria-label="SideQuest homepage">
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#274e3c] text-lg text-white dark:bg-[#447d5f]" aria-hidden="true">✳</span>

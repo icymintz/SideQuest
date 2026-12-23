@@ -1,34 +1,87 @@
+
 @import "tailwindcss";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* LIGHT MODE */
 :root {
-  --background: #f8f7f2;
-  --foreground: #1d2921;
+  --background: #F6F1E8;
+  --surface: #FFFDF9;
+  --surface-secondary: #EFE9E0;
+
+  --foreground: #171717;
+  --muted: #6B6B6B;
+  --border: #E7E0D4;
+
+  --accent: #355C4B;
+  --accent-hover: #28483A;
+
   color-scheme: light;
 }
 
+/* DARK MODE */
 html.dark {
-  --background: #101813;
-  --foreground: #eff5ed;
+  --background: #111111;
+  --surface: #1A1A1A;
+  --surface-secondary: #222222;
+
+  --foreground: #F5F1E8;
+  --muted: #B8B1A5;
+  --border: #2D2D2D;
+
+  --accent: #4E7A67;
+  --accent-hover: #5F8C78;
+
   color-scheme: dark;
 }
 
-html { scroll-behavior: smooth; }
+/* GLOBAL STYLES */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  transition: background-color 220ms ease, color 220ms ease;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
   -webkit-font-smoothing: antialiased;
 }
-button, input { font: inherit; }
-button { cursor: pointer; }
-button:disabled { cursor: not-allowed; }
-::selection { background: #bad0c0; color: #1d2921; }
-html.dark ::selection { background: #52775f; color: #fff; }
 
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* TEXT SELECTION */
+::selection {
+  background: #D3E2D8;
+  color: #171717;
+}
+
+html.dark ::selection {
+  background: #355C4B;
+  color: #FFFFFF;
+}
+
+/* ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  body { transition: none; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
 }

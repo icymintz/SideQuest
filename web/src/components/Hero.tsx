@@ -29,7 +29,11 @@ export default function Hero() {
         Discover hidden gems, local favorites, and unforgettable moments—wherever curiosity takes you.
       </p>
 
-      <form onSubmit={handleSearch} className="mx-auto mt-9 flex w-full max-w-[580px] items-center gap-3 rounded-full border border-[#e1e5df] bg-white dark:border-[#355142] dark:bg-[#1b2b22] py-2 pl-5 pr-2 shadow-[0_14px_40px_rgba(30,50,35,0.08)] sm:pl-6" role="search">
+      <form
+        onSubmit={handleSearch}
+        className="mx-auto mt-9 flex w-full max-w-[580px] items-center gap-3 rounded-full border border-[#E7E0D4] bg-[#FFFDF9]/90 py-2 pl-5 pr-2 shadow-[0_14px_40px_rgba(0,0,0,0.06)] backdrop-blur-md transition-colors dark:border-white/15 dark:bg-[#262626]/70 dark:shadow-[0_14px_40px_rgba(0,0,0,0.15)] sm:pl-6"
+        role="search"
+        >
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-[#839088] dark:text-[#9aafa0]" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input
           type="search"
