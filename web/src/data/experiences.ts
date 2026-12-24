@@ -16,6 +16,7 @@ export type Experience = {
   neighborhood: string;
   description: string;
   image: string;
+  testBudget?: "Free" | "$" | "$$" | "$$$";
 };
 
 // Added Los Angeles as our fourth destination
@@ -173,6 +174,7 @@ export const experiencesByCity: Record<
   "los-angeles": [
     {
       id: "griffith-observatory",
+      testBudget: "Free",
       image: commonsPhoto(
         "Griffith Observatory with Downtown Los Angeles In The Background - 54083860356.jpg"
       ),
@@ -193,6 +195,7 @@ export const experiencesByCity: Record<
     },
     {
       id: "santa-monica-pier",
+      testBudget: "$$",
       image: commonsPhoto(
         "Santa Monica Pier in July 2024.JPG"
       ),
@@ -204,6 +207,7 @@ export const experiencesByCity: Record<
     },
     {
       id: "getty-center",
+      testBudget: "$$$",
       image: commonsPhoto("Aerial Getty Museum.jpg"),
       title: "The Getty Center",
       category: "Culture",
