@@ -1,18 +1,39 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { FormEvent } from "react";
 
 export default function Hero() {
   const [city, setCity] = useState("");
   const [searchedCity, setSearchedCity] = useState("");
+  const router = useRouter();
 
-  function handleSearch(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const cleanCity = city.trim();
-    if (!cleanCity) return;
+  
+function handleSearch(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  const cleanCity = city.trim();
+  if (!cleanCity) return;
+
+  const search = cleanCity.toLowerCase();
+
+  const destinations = {
+    tokyo: "/destinations/tokyo",
+    barcelona: "/destinations/barcelona",
+    seoul: "/destinations/seoul",
+  } as const;
+
+  const destination =
+    destinations[search as keyof typeof destinations];
+
+  if (destination) {
+    router.push(destination);
+  } else {
     setSearchedCity(cleanCity);
   }
+}
+
 
   return (
     <section className="sq-ev-hero" aria-labelledby="sq-hero-heading">
@@ -42,7 +63,10 @@ export default function Hero() {
             aria-label="Search a city or destination"
             placeholder="Search a city, country, or destination..."
             value={city}
-            onChange={(event) => setCity(event.target.value)}
+            onChange={(event) => {
+                setCity(event.target.value);
+                setSearchedCity("");
+            }}
             className="sq-ev-search-input"
           />
           <button type="submit" className="sq-ev-search-button">
