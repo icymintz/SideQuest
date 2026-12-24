@@ -1,26 +1,50 @@
+import Image from "next/image";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Navbar() {
   return (
-    <header className="relative z-20 border-b border-[var(--border)] bg-[var(--background)]">
-      <nav className="mx-auto flex h-20 max-w-[1240px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
-        <Link href="/" className="flex items-center gap-2.5 text-[#1d2921] dark:text-[#f0f5f0]" aria-label="SideQuest homepage">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#274e3c] text-lg text-white dark:bg-[#447d5f]" aria-hidden="true">✳</span>
-          <span className="text-[18px] font-bold tracking-[-0.04em]">SideQuest</span>
+    <header className="relative z-30 border-b border-[var(--border)] bg-[var(--background)]">
+      <nav
+        className="mx-auto flex h-[88px] max-w-[1460px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12"
+        aria-label="Main navigation"
+      >
+        <Link href="/" aria-label="SideQuest homepage" className="flex shrink-0 items-center focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-[#2E7D5B]">
+          <Image
+            src="/sidequest-logo-light.png"
+            width={1112}
+            height={298}
+            alt="SideQuest"
+            priority
+            className="block h-11 w-auto object-contain dark:hidden sm:h-[51px]"
+          />
+          <Image
+            src="/sidequest-logo-dark.png"
+            width={1112}
+            height={298}
+            alt=""
+            aria-hidden="true"
+            priority
+            className="hidden h-11 w-auto object-contain dark:block sm:h-[51px]"
+          />
         </Link>
 
-        <div className="hidden items-center gap-10 text-[13px] font-medium text-[#536057] dark:text-[#a8b9ab] md:flex">
-          <Link href="#destinations" className="transition hover:text-[#1d2921] dark:hover:text-white">Explore</Link>
-          <Link href="#destinations" className="transition hover:text-[#1d2921] dark:hover:text-white">Destinations</Link>
-          <span className="cursor-not-allowed opacity-60" title="My Quests is coming soon">My Quests</span>
+        <div className="hidden items-center gap-9 text-sm font-medium md:flex lg:gap-12">
+          <Link href="/#destinations" className="border-b-2 border-[#2E7D5B] pb-1 text-[#2E7D5B] transition hover:opacity-75 dark:text-[#64C69A]">Explore</Link>
+          <Link href="/#destinations" className="text-[var(--foreground)] transition hover:text-[#2E7D5B] dark:hover:text-[#64C69A]">Destinations</Link>
+          <span className="cursor-not-allowed text-[var(--muted)] opacity-70" title="My Quests coming soon">My Quests</span>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeToggle />
-          <Link href="#destinations" className="text-xs font-medium text-[#274e3c] dark:text-[#acd7b8] md:hidden">Explore</Link>
-          <button type="button" disabled title="Login is coming soon" className="cursor-not-allowed rounded-full bg-[#274e3c] px-5 py-2.5 dark:bg-[#447d5f] text-[12px] font-semibold text-white opacity-85">
-            Log in <span aria-hidden="true" className="ml-1">↗</span>
+          <Link href="/#destinations" className="text-sm font-medium text-[#2E7D5B] md:hidden">Explore</Link>
+          <button
+            type="button"
+            disabled
+            title="Login is coming soon"
+            className="cursor-not-allowed rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--foreground)] opacity-75 sm:px-5"
+          >
+            Log in <span aria-hidden="true">↗</span>
           </button>
         </div>
       </nav>

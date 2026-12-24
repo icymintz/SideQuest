@@ -73,7 +73,7 @@ export default function ExperienceExplorer({ city, experiences, fallbackImage }:
       </div>
 
       <p className="mt-5 text-xs leading-5 text-[var(--muted)]">
-        Each card shows a photograph of its featured place, sourced from Wikimedia Commons. Check current opening times, prices, and visitor rules before visiting.
+        Featured places have individual photos when available. Check each location for current opening times, prices, and visitor rules before visiting.
       </p>
     </section>
   );

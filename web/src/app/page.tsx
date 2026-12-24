@@ -31,24 +31,42 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <Hero />
-        <section id="destinations" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 pb-24 sm:px-8 lg:px-12" aria-labelledby="destinations-title">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-9">
+        <div className="mx-auto max-w-[1470px] px-3 pt-5 sm:px-6 lg:px-8">
+          <Hero />
+        </div>
+
+        <section
+          id="destinations"
+          aria-labelledby="destinations-title"
+          className="mx-auto max-w-[1320px] scroll-mt-24 px-5 pb-24 pt-16 sm:px-8 sm:pt-20 lg:px-12"
+        >
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.23em] text-[#738778] dark:text-[#a4bba8]">START EXPLORING</p>
-              <h2 id="destinations-title" className="font-serif text-[34px] leading-tight tracking-[-0.055em] text-[#1d2921] dark:text-[#eff5ee] sm:text-[42px]">Featured destinations</h2>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#2E7D5B] dark:text-[#64C69A]">
+                START EXPLORING
+              </p>
+              <h2
+                id="destinations-title"
+                className="font-serif text-[35px] leading-tight tracking-[-0.055em] text-[var(--foreground)] sm:text-[46px]"
+              >
+                Featured destinations
+              </h2>
             </div>
-            <p className="max-w-[275px] text-[13px] leading-relaxed text-[#77847a] dark:text-[#a4b3a7]">Your next favorite place might be somewhere unexpected.</p>
+            <p className="max-w-[270px] text-sm leading-relaxed text-[var(--muted)]">
+              Your next favorite place might be somewhere unexpected.
+            </p>
           </div>
+
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
             {destinations.map((destination) => (
               <DestinationCard key={destination.city} {...destination} />
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-[#8c998e] dark:text-[#93a99a]">More destinations and personalized adventures are on the way.</p>
         </section>
       </main>
-      <footer className="border-t border-[#1d2921]/10 px-5 py-7 text-center text-xs text-[#78857a] dark:border-white/10 dark:text-[#a4b6a7]">© 2026 SideQuest · Go somewhere new.</footer>
+      <footer className="border-t border-[var(--border)] px-5 py-7 text-center text-xs text-[var(--muted)]">
+        © 2026 SideQuest · Go somewhere new.
+      </footer>
     </>
   );
 }
